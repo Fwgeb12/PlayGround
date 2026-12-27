@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>CRYSTAL FRONTIER</title>
+  <style>
+    :root { --ink:#17213a; --cream:#f4e4bd; --gold:#f4c95d; --red:#b84a4a; --blue:#4e7cb4; }
+    * { box-sizing:border-box; }
+    html,body { width:100%; height:100%; margin:0; overflow:hidden; background:#18243c; font-family:"Courier New",monospace; }
+    body { display:grid; place-items:center; }
+    #game { position:relative; width:min(100vw,1280px); height:min(100vh,720px); max-width:100vw; max-height:100vh; aspect-ratio:16/9; background:#2e6e55; overflow:hidden; image-rendering:pixelated; }
+    canvas { width:100%; height:100%; display:block; image-rendering:pixelated; }
+    #title { position:absolute; inset:0; z-index:10; display:flex; flex-direction:column; align-items:center; justify-content:center; background:linear-gradient(rgba(18,27,51,.15),rgba(18,27,51,.75)); color:white; text-align:center; text-shadow:3px 3px 0 #17213a; transition:.25s; }
+    #title.hidden { opacity:0; pointer-events:none; }
+    .crest { width:74px;height:74px; border:5px solid var(--cream); transform:rotate(45deg); margin:0 0 28px; box-shadow:0 0 0 5px #17213a, inset 0 0 0 8px #62b3c6; background:#316c78; position:relative; }
+    .crest:before { content:""; position:absolute; width:28px;height:28px; border:5px solid #f4c95d; left:18px; top:18px; }
+    #title h1 { font-size:clamp(28px,6vw,64px); line-height:.82; letter-spacing:3px; margin:0 0 16px; }
+    #title h1 span { display:block; color:#f4c95d; font-size:.72em; margin-top:.45em; }
+    #title p { margin:8px 0 28px; color:#dbe7dc; letter-spacing:2px; }
+    button { border:4px solid #17213a; background:#f4e4bd; color:#17213a; font:900 16px "Courier New",monospace; padding:12px 22px; box-shadow:5px 5px 0 #17213a; cursor:pointer; }
+    button:hover { background:#fff4d6; transform:translate(-1px,-1px); }
+    #touch { display:none; position:absolute; inset:0; z-index:5; pointer-events:none; }
+    #stick { position:absolute; width:136px;height:136px; left:18px;bottom:18px; border-radius:50%; border:3px solid rgba(244,228,189,.45); background:rgba(23,33,58,.28); pointer-events:auto; }
+    #knob { position:absolute;width:58px;height:58px;left:36px;top:36px;border-radius:50%;background:rgba(244,228,189,.82);border:3px solid #17213a; }
+    #actions { position:absolute;right:18px;bottom:20px;width:170px;height:136px;pointer-events:auto; }
+    .act { position:absolute;width:72px;height:72px;border-radius:50%;border:3px solid #17213a;box-shadow:3px 3px 0 rgba(23,33,58,.5);color:#17213a;font-weight:900;font-size:14px;text-align:center;padding:0; }
+    #atk { right:0;bottom:0;background:#f4c95d; } #dash { right:82px;bottom:8px;background:#72b7ad; }
+    @media (pointer:coarse), (max-width:900px) { #touch { display:block; } }
+  </style>
+</head>
+<body>
+<div id="game">
+  <canvas id="canvas" width="960" height="540"></canvas>
+  <div id="title"><div class="crest"></div><h1>CRYSTAL<span>FRONTIER</span></h1><p>A HERO'S FIRST CHALLENGE</p><button id="start">BEGIN JOURNEY</button></div>
+  <div id="touch"><div id="stick"><div id="knob"></div></div><div id="actions"><button class="act" id="dash">DASH</button><button class="act" id="atk">ATK</button></div></div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
